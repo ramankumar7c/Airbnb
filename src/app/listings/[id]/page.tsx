@@ -4,14 +4,9 @@ import { getReservations } from '@/app/actions/getReservations';
 import { EmptyPage } from '@/components/empty-page';
 import { ListingClient } from './ListingClient';
 
-interface ListingPageProps {
-  params: {
-    id: string;
-  };
-}
-
-export default async function ListingPage({ params }: ListingPageProps) {
-  const listing = await getListingById(params);
+export default async function ListingPage(props: any) {
+  const params = await props.params;
+  const listing = await getListingById({ id: params.id });
   const reservations = await getReservations({ listingId: params.id });
   const currentUser = await getCurrentUser();
 
